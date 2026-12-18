@@ -9,51 +9,190 @@ import android.widget.*
 
 class MainActivity : Activity() {
 
+    private val blue = Color.rgb(18, 65, 130)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        showHome()
+    }
 
-        val layout = LinearLayout(this)
-        layout.orientation = LinearLayout.VERTICAL
-        layout.setPadding(24, 30, 24, 24)
-        layout.setBackgroundColor(Color.WHITE)
-
-        val title = TextView(this)
-        title.text = "I.T WORLD COMPUTER CENTRE"
-        title.textSize = 25f
-        title.setTextColor(Color.BLUE)
-        title.gravity = Gravity.CENTER
-        layout.addView(title)
-
-        val subtitle = TextView(this)
-        subtitle.text = "Complete Teaching App\nHindi + English"
-        subtitle.textSize = 18f
-        subtitle.gravity = Gravity.CENTER
-        layout.addView(subtitle)
-
-        val courses = arrayOf(
-            "DCA",
-            "ADCA",
-            "DTP",
-            "Tally",
-            "CCC",
-            "BCC",
-            "Hardware & Networking",
-            "Multimedia"
-        )
-
-        for (course in courses) {
-            val button = Button(this)
-            button.text = course
-            button.setOnClickListener {
-                Toast.makeText(
-                    this,
-                    "$course Course Selected",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
-            layout.addView(button)
+    private fun showHome() {
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(20, 28, 20, 20)
+            setBackgroundColor(Color.rgb(245, 248, 255))
         }
 
-        setContentView(layout)
+        val title = TextView(this).apply {
+            text = "I.T WORLD COMPUTER CENTRE"
+            textSize = 24f
+            setTextColor(blue)
+            gravity = Gravity.CENTER
+            setPadding(5, 20, 5, 12)
+        }
+        root.addView(title)
+
+        val subtitle = TextView(this).apply {
+            text = "Complete Teaching App\nसंपूर्ण शिक्षा ऐप"
+            textSize = 17f
+            gravity = Gravity.CENTER
+            setTextColor(Color.DKGRAY)
+        }
+        root.addView(subtitle)
+
+        addButton(root, "📚 Courses / हमारे कोर्स") {
+            showPage("Our Courses", listOf(
+                "DCA", "ADCA", "DTP", "Tally",
+                "CCC", "BCC", "Hardware & Networking",
+                "Multimedia"
+            ))
+        }
+
+        addButton(root, "📝 Student Admission / प्रवेश") {
+            showAdmission()
+        }
+
+        addButton(root, "🎥 Video Classes / वीडियो क्लास") {
+            showPage("Video Classes", listOf("Video lessons will be added soon."))
+        }
+
+        addButton(root, "📄 PDF Notes / नोट्स") {
+            showPage("Study Notes", listOf("PDF notes will be added soon."))
+        }
+
+        addButton(root, "❓ Online Test / ऑनलाइन टेस्ट") {
+            showTest()
+        }
+
+        addButton(root, "🔐 Admin Panel / एडमिन") {
+            showAdmin()
+        }
+
+        addButton(root, "☎ Contact Us / संपर्क") {
+            showPage("Contact Us", listOf(
+                "I.T WORLD COMPUTER CENTRE",
+                "Near Ram Sakal Singha I.T.I Sati Sthan,",
+                "Masaruhi, Patna, Bihar - 804452",
+                "Director: Manish Kumar"
+            ))
+        }
+
+        setContentView(root)
+    }
+
+    private fun addButton(
+        parent: LinearLayout,
+        text: String,
+        action: () -> Unit
+    ) {
+        val button = Button(this).apply {
+            this.text = text
+            textSize = 16f
+            setOnClickListener { action() }
+        }
+        parent.addView(button)
+    }
+
+    private fun showPage(heading: String, items: List<String>) {
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(24, 30, 24, 20)
+        }
+        root.addView(TextView(this).apply {
+            text = heading
+            textSize = 25f
+            setTextColor(blue)
+        })
+        items.forEach {
+            root.addView(TextView(this).apply {
+                text = "• $it"
+                textSize = 18f
+                setPadding(5, 12, 5, 12)
+            })
+        }
+        addButton(root, "⬅ Back / वापस") { showHome() }
+        setContentView(root)
+    }
+
+    private fun showAdmission() {
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(20, 25, 20, 20)
+        }
+        root.addView(TextView(this).apply {
+            text = "Student Admission / छात्र प्रवेश"
+            textSize = 23f
+            setTextColor(blue)
+        })
+
+        val name = EditText(this).apply { hint = "Student Name / नाम" }
+        val phone = EditText(this).apply {
+            hint = "Mobile Number"
+            inputType = 3
+        }
+        val course = EditText(this).apply { hint = "Course Name / कोर्स" }
+
+        root.addView(name)
+        root.addView(phone)
+        root.addView(course)
+
+        addButton(root, "Submit / जमा करें") {
+            Toast.makeText(
+                this,
+                "Form demo: Online saving will be added with database.",
+                Toast.LENGTH_LONG
+            ).show()
+        }
+        addButton(root, "Back / वापस") { showHome() }
+        setContentView(root)
+    }
+
+    private fun showTest() {
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(20, 25, 20, 20)
+        }
+        root.addView(TextView(this).apply {
+            text = "Basic Computer Test\nCPU का पूरा नाम क्या है?"
+            textSize = 21f
+        })
+        listOf("Central Processing Unit", "Computer Personal Unit",
+            "Central Program Utility").forEach { option ->
+            addButton(root, option) {
+                val message = if (option == "Central Processing Unit")
+                    "Correct Answer! सही उत्तर"
+                else "Wrong Answer! फिर प्रयास करें"
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+            }
+        }
+        addButton(root, "Back / वापस") { showHome() }
+        setContentView(root)
+    }
+
+    private fun showAdmin() {
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(20, 25, 20, 20)
+        }
+        root.addView(TextView(this).apply {
+            text = "Admin Login / एडमिन लॉगिन"
+            textSize = 23f
+        })
+        val username = EditText(this).apply { hint = "Username" }
+        val password = EditText(this).apply {
+            hint = "Password"
+            inputType = 129
+        }
+        root.addView(username)
+        root.addView(password)
+        addButton(root, "Login") {
+            Toast.makeText(
+                this,
+                "Admin authentication is not connected yet.",
+                Toast.LENGTH_LONG
+            ).show()
+        }
+        addButton(root, "Back / वापस") { showHome() }
+        setContentView(root)
     }
 }
