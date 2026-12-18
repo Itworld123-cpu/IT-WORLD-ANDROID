@@ -1,4 +1,5 @@
 
+
 name: Build IT World Android App
 
 on:
@@ -20,16 +21,13 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 8.9
-
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
       - name: Build APK
-        run: gradle :app:assembleDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
